@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/cover.png" alt="PomoFocus — offline-first Pomodoro timer" width="100%">
+  <img src="docs/images/cover1.png" alt="PomoFocus — offline-first Pomodoro timer" width="100%">
 </p>
 
 <p align="center">
