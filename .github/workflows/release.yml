@@ -79,9 +79,14 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: arch-package }
       - name: Attach the Arch package to the release
         run: gh release upload "${{ github.ref_name }}" ./*.pkg.tar.zst --clobber --repo "${{ github.repository }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set the release title and notes
+        run: gh release edit "${{ github.ref_name }}" --title "PomoFocus ${{ github.ref_name }}" --notes-file RELEASE_NOTES.md --repo "${{ github.repository }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
