@@ -50,7 +50,7 @@ jobs:
     container: archlinux:latest
     steps:
       - name: Install build tooling
-        run: pacman -Syu --noconfirm base-devel git nodejs npm imagemagick namcap
+        run: pacman -Syu --needed --noconfirm base-devel git nodejs npm imagemagick namcap electron hicolor-icon-theme
       - uses: actions/checkout@v4
       - name: Build package as an unprivileged user (makepkg refuses root)
         run: |
