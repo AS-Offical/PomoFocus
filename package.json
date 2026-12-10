@@ -7,8 +7,13 @@
   "license": "MIT",
   "main": "main.js",
   "homepage": "https://github.com/AS-Offical/PomoFocus",
-  "repository": { "type": "git", "url": "git+https://github.com/AS-Offical/PomoFocus.git" },
-  "engines": { "node": ">=18" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AS-Offical/PomoFocus.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js",
     "app": "electron .",
@@ -26,24 +31,68 @@
     "appId": "io.github.as-offical.pomofocus-clone",
     "productName": "Pomofocus Clone",
     "copyright": "MIT License",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "core.js", "index.html", "audio.js", "sounds-data.js", "sounds/**/*", "build/icon.png", "package.json"],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "core.js",
+      "index.html",
+      "audio.js",
+      "sounds-data.js",
+      "sounds/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
     "artifactName": "${name}-${version}-${os}-${arch}.${ext}",
     "linux": {
-      "target": ["AppImage", "deb", "rpm"],
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
       "category": "Office",
       "icon": "build/icon.png",
       "maintainer": "Pomofocus Clone contributors"
     },
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.png"
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${name}-${version}-setup-${arch}.${ext}"
+    },
     "mac": {
-      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
       "category": "public.app-category.productivity",
       "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "${name}-${version}-portable-${arch}.${ext}"
     }
   }
 }
