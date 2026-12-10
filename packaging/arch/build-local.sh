@@ -7,7 +7,7 @@ ver="$(node -p "require('$root/package.json').version")"
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 git -C "$root" ls-files -z | tar -C "$root" --null -T - --transform "s,^,PomoFocus-$ver/," -czf "$work/pomofocus-$ver.tar.gz"
 cp "$root"/packaging/arch/PKGBUILD "$work/PKGBUILD"
-sed -i -E "s|^pkgver=.*|pkgver=$ver|; /^source=/c\\source=(\"pomofocus-$pkgver.tar.gz\")" "$work/PKGBUILD"
+sed -i -E "s|^pkgver=.*|pkgver=$ver|; /^source=/c\\source=(\"pomofocus-$ver.tar.gz\")" "$work/PKGBUILD"
 # Pack the packaging files next to PKGBUILD's source tree (they live inside the tarball already).
 ( cd "$work" && makepkg -f --noconfirm --skipchecksums ${MAKEPKG_FLAGS:-} )
 mkdir -p "$root/dist"; cp "$work"/*.pkg.tar.zst "$root/dist/"
