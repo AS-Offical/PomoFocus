@@ -1,4 +1,6 @@
-
+<p align="center">
+  <img src="docs/images/cover.png" alt="PomoFocus — offline-first Pomodoro timer" width="100%">
+</p>
 
 <p align="center">
   <a href="https://github.com/AS-Offical/PomoFocus/releases/tag/v3.4.0"><img alt="Latest release" src="https://img.shields.io/github/v/release/AS-Offical/PomoFocus?include_prereleases&color=b84f40&label=release"></a>
