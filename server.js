@@ -31,5 +31,5 @@ const server = http.createServer((req, res) => {
 });
 function sendJson(res, status, value) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(value)); }
 
-if (require.main === module) server.listen(PORT, HOST, () => console.log(`Pomofocus clone: http://${HOST}:${PORT}`));
+if (require.main === module) server.listen(PORT, HOST, () => console.log(`PomoFocus: http://${HOST}:${PORT}`));
 module.exports = server;

@@ -7,6 +7,7 @@ npm install
 npm run app     # desktop app (Electron)
 npm start       # same UI in a browser at http://127.0.0.1:4173
 npm test        # server smoke tests
+npm run test:desktop   # real Electron window test (Linux: xvfb-run -a npm run test:desktop)
 ```
 
 - The UI is intentionally a single `index.html` with no build step. Keep it that way unless there is a strong reason.
@@ -16,4 +17,4 @@ npm test        # server smoke tests
 
 ## Releasing
 
-Update `version` in `package.json`, then `git tag vX.Y.Z && git push --tags`. GitHub Actions builds Windows, Linux and macOS installers and attaches them to a Release.
+Update `version` in `package.json`, then `git tag vX.Y.Z && git push --tags`. GitHub Actions builds Windows, macOS and Linux installers plus the Arch package and attaches them to a draft Release. See `docs/PACKAGING.md`.

@@ -1,9 +1,12 @@
 {
-  "name": "pomofocus-clone",
-  "productName": "Pomofocus Clone",
-  "version": "3.3.0",
-  "description": "An offline-first Pomodoro timer with tasks, projects, reports and wallpapers. Runs on Windows, Linux and macOS.",
-  "author": "Pomofocus Clone contributors",
+  "name": "pomofocus",
+  "productName": "PomoFocus",
+  "version": "3.4.0",
+  "description": "An offline-first Pomodoro timer with tasks, projects, reports and wallpapers. Native desktop app for Windows, macOS, Linux and Arch Linux.",
+  "author": {
+    "name": "AS",
+    "url": "https://github.com/AS-Offical"
+  },
   "license": "MIT",
   "main": "main.js",
   "homepage": "https://github.com/AS-Offical/PomoFocus",
@@ -12,24 +15,27 @@
     "url": "git+https://github.com/AS-Offical/PomoFocus.git"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "scripts": {
     "start": "node server.js",
-    "app": "electron .",
+    "app": "electron . --dev",
     "test": "node test/smoke.js",
+    "test:desktop": "node test/desktop.js",
     "dist": "electron-builder",
     "dist:linux": "electron-builder --linux",
     "dist:win": "electron-builder --win",
-    "dist:mac": "electron-builder --mac"
+    "dist:mac": "electron-builder --mac",
+    "pack": "electron-builder --dir",
+    "arch:build": "bash packaging/arch/build-local.sh"
   },
   "devDependencies": {
-    "electron": "^33.2.1",
-    "electron-builder": "^25.1.8"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "io.github.as-offical.pomofocus-clone",
-    "productName": "Pomofocus Clone",
+    "appId": "io.github.as-offical.pomofocus",
+    "productName": "PomoFocus",
     "copyright": "MIT License",
     "directories": {
       "output": "dist",
@@ -37,6 +43,7 @@
     },
     "files": [
       "main.js",
+      "preload.js",
       "core.js",
       "index.html",
       "audio.js",
@@ -52,9 +59,21 @@
         "deb",
         "rpm"
       ],
-      "category": "Office",
+      "category": "Utility",
       "icon": "build/icon.png",
-      "maintainer": "Pomofocus Clone contributors"
+      "maintainer": "AS <https://github.com/AS-Offical>",
+      "executableName": "pomofocus",
+      "desktop": {
+        "entry": {
+          "Name": "PomoFocus",
+          "Comment": "Offline-first Pomodoro timer",
+          "Keywords": "pomodoro;timer;focus;productivity;tasks;",
+          "StartupWMClass": "pomofocus",
+          "StartupNotify": "true",
+          "Categories": "Utility;Office;"
+        }
+      },
+      "syncDesktopName": true
     },
     "win": {
       "target": [
@@ -78,6 +97,9 @@
       "allowToChangeInstallationDirectory": true,
       "artifactName": "${name}-${version}-setup-${arch}.${ext}"
     },
+    "portable": {
+      "artifactName": "${name}-${version}-portable-${arch}.${ext}"
+    },
     "mac": {
       "target": [
         {
@@ -90,9 +112,17 @@
       ],
       "category": "public.app-category.productivity",
       "icon": "build/icon.png"
-    },
-    "portable": {
-      "artifactName": "${name}-${version}-portable-${arch}.${ext}"
     }
-  }
+  },
+  "bugs": {
+    "url": "https://github.com/AS-Offical/PomoFocus/issues"
+  },
+  "keywords": [
+    "pomodoro",
+    "timer",
+    "productivity",
+    "electron",
+    "offline"
+  ],
+  "desktopName": "pomofocus.desktop"
 }

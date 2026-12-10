@@ -1,0 +1,45 @@
+# Maintainer: AS <https://github.com/AS-Offical>
+pkgname=pomofocus
+pkgver=3.4.0
+pkgrel=1
+pkgdesc='Offline-first Pomodoro timer with tasks, projects, reports and wallpapers'
+arch=('any')
+url='https://github.com/AS-Offical/PomoFocus'
+license=('MIT')
+# Uses the system Electron (Arch's shared-runtime convention): security updates arrive via
+# `pacman -Syu` and the package itself stays tiny. No node_modules, no bundled Chromium.
+depends=('electron' 'hicolor-icon-theme')
+makedepends=('imagemagick' 'nodejs')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP') # run `updpkgsums` after the v$pkgver tag exists, before uploading to the AUR
+
+_src() { echo "PomoFocus-$pkgver"; }
+
+build() {
+  cd "$(_src)"
+  # Nothing to compile. Render the hicolor icon sizes from the 1024px master.
+  for s in 16 24 32 48 64 128 256 512; do
+    magick build/icon.png -resize "${s}x${s}" "icon-$s.png"
+  done
+}
+
+check() {
+  cd "$(_src)"
+  node --check main.js && node --check preload.js && node --check core.js
+}
+
+package() {
+  cd "$(_src)"
+  local app="$pkgdir/usr/lib/$pkgname"
+  install -dm755 "$app/sounds" "$app/build"
+  install -m644 main.js preload.js core.js index.html audio.js sounds-data.js package.json "$app/"
+  install -m644 sounds/*.mp3 "$app/sounds/"
+  install -m644 build/icon.png "$app/build/"
+
+  install -Dm755 packaging/arch/pomofocus.sh "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 packaging/arch/pomofocus.desktop "$pkgdir/usr/share/applications/$pkgname.desktop"
+  for s in 16 24 32 48 64 128 256 512; do
+    install -Dm644 "icon-$s.png" "$pkgdir/usr/share/icons/hicolor/${s}x${s}/apps/$pkgname.png"
+  done
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

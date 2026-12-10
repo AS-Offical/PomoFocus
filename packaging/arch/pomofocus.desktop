@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PomoFocus
+GenericName=Pomodoro Timer
+Comment=Offline-first Pomodoro timer
+Exec=pomofocus %U
+Icon=pomofocus
+Terminal=false
+Categories=Utility;Office;
+Keywords=pomodoro;timer;focus;productivity;tasks;
+StartupWMClass=pomofocus
+StartupNotify=true
