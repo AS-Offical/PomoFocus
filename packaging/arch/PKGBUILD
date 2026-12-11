@@ -1,6 +1,6 @@
 # Maintainer: AS <https://github.com/AS-Offical>
 pkgname=pomofocus
-pkgver=3.4.0
+pkgver=3.4.2
 pkgrel=1
 pkgdesc='Offline-first Pomodoro timer with tasks, projects, reports and wallpapers'
 arch=('any')

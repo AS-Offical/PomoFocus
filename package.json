@@ -1,7 +1,7 @@
 {
   "name": "pomofocus",
   "productName": "PomoFocus",
-  "version": "3.4.1",
+  "version": "3.4.2",
   "description": "An offline-first Pomodoro timer with tasks, projects, reports and wallpapers. Native desktop app for Windows, macOS, Linux and Arch Linux.",
   "author": {
     "name": "AS",

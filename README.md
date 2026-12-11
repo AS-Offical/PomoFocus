@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AS-Offical/PomoFocus/releases/tag/v3.4.0"><img alt="Latest release" src="https://img.shields.io/github/v/release/AS-Offical/PomoFocus?include_prereleases&color=b84f40&label=release"></a>
+  <a href="https://github.com/AS-Offical/PomoFocus/releases/tag/v3.4.2"><img alt="Latest release" src="https://img.shields.io/github/v/release/AS-Offical/PomoFocus?include_prereleases&color=b84f40&label=release"></a>
   <a href="https://github.com/AS-Offical/PomoFocus/actions/workflows/release.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/AS-Offical/PomoFocus/release.yml?label=build"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-b84f40"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-444">
@@ -43,9 +43,9 @@ Tasks, projects, reports and wallpapers — everything stays on your machine.</p
 
 **Shortcuts** — `Space` start/pause · `Ctrl/Cmd +` `-` `0` zoom · `F11` full screen · `Ctrl/Cmd + Shift + T` always on top · `Ctrl + W` close (Windows/Linux).
 
-## Download v3.4.0
+## Download v3.4.2
 
-Download the built installers from the **[v3.4.0 release](https://github.com/AS-Offical/PomoFocus/releases/tag/v3.4.0)**. Choose the file for your operating system:
+Download the built installers from the **[v3.4.2 release](https://github.com/AS-Offical/PomoFocus/releases/tag/v3.4.2)**. Choose the file for your operating system:
 
 | Platform | Package | Notes |
 | --- | --- | --- |
